@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Apps</title>
+  <meta name="description" content="A homepage collecting links to my public GitHub apps.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f6feb'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif'>A</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div>
+        <h1>My Apps</h1>
+        <p class="sub"><span id="count">0</span> public apps on GitHub</p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="exportBtn" title="Download apps.js with your current list">Export</button>
+        <label class="btn" title="Load a previously exported apps.js or JSON file">
+          Import<input type="file" id="importInput" accept=".js,.json" hidden>
+        </label>
+        <button class="btn primary" id="addBtn">+ Add app</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search apps…" aria-label="Search apps">
+      <div class="tags" id="tagFilter" role="group" aria-label="Filter by tag"></div>
+    </div>
+
+    <div id="grid" class="grid" aria-live="polite"></div>
+
+    <div id="empty" class="empty" hidden>
+      <p>No apps yet.</p>
+      <button class="btn primary" id="emptyAdd">Add your first app</button>
+    </div>
+    <p id="noMatch" class="empty" hidden>No apps match your search.</p>
+  </main>
+
+  <dialog id="dialog">
+    <form id="form" method="dialog">
+      <h2 id="dialogTitle">Add app</h2>
+      <label>Name <span class="req">*</span>
+        <input name="name" required maxlength="80" autocomplete="off">
+      </label>
+      <label>App URL <span class="req">*</span>
+        <input name="url" type="url" required placeholder="https://you.github.io/app">
+      </label>
+      <label>Repository URL
+        <input name="repo" type="url" placeholder="https://github.com/you/app">
+      </label>
+      <label>Icon URL <span class="hint">optional – found automatically from the app</span>
+        <input name="icon" type="url" placeholder="https://you.github.io/app/icon.png">
+      </label>
+      <label>Description
+        <textarea name="description" rows="3" maxlength="300"></textarea>
+      </label>
+      <label>Tags <span class="hint">comma-separated</span>
+        <input name="tags" placeholder="game, tool, react" autocomplete="off">
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn danger" id="deleteBtn" hidden>Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="apps.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
