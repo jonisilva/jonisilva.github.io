@@ -32,6 +32,12 @@ window.APPS = [
     tags: ["tool", "food"]
   },
   {
+    name: "Portionizer",
+    url: "https://portionizer.pages.dev/",
+    description: "Rescales a recipe's ingredient amounts to a different yield, from a link or pasted text.",
+    tags: ["tool", "food"]
+  },
+  {
     name: "Marralhinha",
     url: "https://jonisilva.github.io/marralhinha/",
     repo: "https://github.com/jonisilva/marralhinha",
