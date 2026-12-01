@@ -5,7 +5,7 @@
 //   name        – display name (required)
 //   url         – live app URL, e.g. https://you.github.io/my-app (required)
 //   repo        – GitHub repository URL (optional)
-//   icon        – icon image URL (optional; otherwise read from the app's page)
+//   icon        – icon image URL or a file in icons/ (optional; otherwise read from the app's page)
 //   description – short summary (optional)
 //   tags        – list of labels used for filtering (optional)
 
@@ -20,7 +20,7 @@ window.APPS = [
   {
     name: "Deal Hunter",
     url: "https://desktop-cn36au3.tail709551.ts.net/",
-    icon: "https://desktop-cn36au3.tail709551.ts.net/favicon.svg",
+    icon: "icons/deal-hunter.svg",
     description: "Saved marketplace searches (Vinted, Wallapop, OLX) with price filters and instant alerts.",
     tags: ["tool", "shopping"]
   },

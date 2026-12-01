@@ -183,7 +183,8 @@
   }
 
   function safeIcon(u) {
-    return /^data:image\//i.test(u) ? u : safeUrl(u);
+    if (/^data:image\//i.test(u)) return u;
+    try { return safeUrl(new URL(u, location.href).href); } catch { return "#"; }
   }
 
   function renderTags() {
